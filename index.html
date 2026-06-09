@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Override</title>
+<style>
+    /* Global Variables */
+    :root {
+        --primary-color: #00ff00;
+        --bg-color: #050505;
+    }
+
+    /* Base Styling & CRT Glow */
+    body {
+        background-color: var(--bg-color);
+        color: var(--primary-color);
+        font-family: 'Courier New', Courier, monospace;
+        margin: 0;
+        padding: 2rem;
+        overflow: hidden;
+        text-shadow: 0 0 5px var(--primary-color); /* Creates the neon glow */
+    }
+
+    /* Subtle CRT Scanline Overlay */
+    body::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; width: 100vw; height: 100vh;
+        background: repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.15) 1px,
+            transparent 1px,
+            transparent 2px
+        );
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .terminal {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    /* Base setup for animated text lines */
+    .line {
+        overflow: hidden;
+        white-space: nowrap;
+        border-right: 0.15em solid transparent; /* The blinking cursor */
+        margin: 0.3rem 0;
+        width: 0; /* Hidden by default until animation starts */
+    }
+
+    /* Keyframes for typing and cursor blinking */
+    @keyframes type {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+
+    @keyframes blink {
+        from, to { border-color: transparent; }
+        50% { border-color: var(--primary-color); }
+    }
+
+    /* Sequential Animation Timing */
+    
+    /* Line 1 */
+    .line:nth-child(1) {
+        /* Types for 1.5s, cursor blinks temporarily */
+        animation: type 1.5s steps(30, end) forwards, blink 0.5s step-end 3;
+    }
+    
+    /* Line 2 */
+    .line:nth-child(2) {
+        /* Waits 1.5s, types for 1s */
+        animation: type 1s steps(20, end) 1.5s forwards, blink 0.5s step-end 1.5s 2;
+    }
+    
+    /* Line 3 */
+    .line:nth-child(3) {
+        /* Waits 2.5s, types for 2s */
+        animation: type 2s steps(40, end) 2.5s forwards, blink 0.5s step-end 2.5s 4;
+    }
+    
+    /* Line 4 - Final line with a persistent blinking cursor */
+    .line:nth-child(4) {
+        /* Waits 4.5s, types instantly, leaves cursor on */
+        animation: type 0.5s steps(15, end) 4.5s forwards;
+    }
+    
+    .cursor-persist {
+        animation: type 0.5s steps(15, end) 4.5s forwards, blink 1s step-end 4.5s infinite !important;
+    }
+
+</style>
+</head>
+<body>
+    <div class="terminal">
+        <div class="line">> INIT ROOT ACCESS...</div>
+        <div class="line">> BYPASSING FIREWALL...</div>
+        <div class="line">> DOWNLOADING ENCRYPTED PAYLOAD [██████████] 100%</div>
+        <div class="line cursor-persist">> ACCESS GRANTED_</div>
+    </div>
+</body>
+</html>
